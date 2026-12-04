@@ -245,18 +245,18 @@
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold italic" data-stamp="f">f</button>
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold italic" data-stamp="ff">ff</button>
             
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="" title="Fermata"></button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="𝄐" title="Fermata">𝄐</button>
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="’" title="Breath Mark">’</button>
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp=">" title="Accent">&gt;</button>
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="^" title="Marcato">^</button>
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="" title="Sharp"></button>
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="" title="Flat"></button>
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="" title="Natural"></button>
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="" title="Segno" data-link="true"></button>
-            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="" title="Coda" data-link="true"></button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="♯" title="Sharp">♯</button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="♭" title="Flat">♭</button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="♮" title="Natural">♮</button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="𝄋" title="Segno" data-link="true">𝄋</button>
+            <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold text-base" data-stamp="𝄌" title="Coda" data-link="true">𝄌</button>
             
-            <button class="stamp-btn p-2 bg-rose-950/70 border border-rose-800 hover:bg-rose-700 rounded-lg font-bold text-lg text-rose-300" data-stamp="" title="Left Jump Arrow" data-link="true"></button>
-            <button class="stamp-btn p-2 bg-blue-950/70 border border-blue-800 hover:bg-blue-700 rounded-lg font-bold text-lg text-blue-300" data-stamp="" title="Right Jump Arrow" data-link="true"></button>
+            <button class="stamp-btn p-2 bg-rose-950/70 border border-rose-800 hover:bg-rose-700 rounded-lg font-bold text-lg text-rose-300" data-stamp="←" title="Left Jump Arrow" data-link="true">←</button>
+            <button class="stamp-btn p-2 bg-blue-950/70 border border-blue-800 hover:bg-blue-700 rounded-lg font-bold text-lg text-blue-300" data-stamp="→" title="Right Jump Arrow" data-link="true">→</button>
             <button class="stamp-btn p-2 bg-slate-800 hover:bg-blue-600 rounded-lg font-bold" data-stamp="D.S." title="Dal Segno" data-link="true">D.S.</button>
         </div>
     </div>
@@ -474,7 +474,7 @@
                 <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Ensemble Reference Tones</label>
                 <div class="grid grid-cols-3 gap-2">
                     <button class="tuner-btn p-3 rounded-xl bg-teal-950/60 border border-teal-800 text-teal-300 font-bold hover:bg-teal-900 transition-colors active:scale-95 flex flex-col items-center" data-freq="466.16">
-                        <span class="text-base">Concert B</span>
+                        <span class="text-base">Concert B♭</span>
                         <span class="text-[10px] text-teal-400/80">466.16 Hz</span>
                     </button>
                     <button class="tuner-btn p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold transition-colors active:scale-95 flex flex-col items-center" data-freq="440.00">
@@ -637,7 +637,7 @@
                     <h3 class="font-bold text-base">HayNotes Drive Library</h3>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="btnSwitchDriveAccount" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="Sign in with another @erc.nsw.edu.au account">
+                    <button id="btnSwitchDriveAccount" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="Sign in with another Google account">
                         Switch Account
                     </button>
                     <button id="btnCloseDriveLibrary" class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white">
@@ -646,7 +646,7 @@
                 </div>
             </div>
             <div class="p-3 bg-slate-900 border-b border-slate-800 text-xs text-slate-400 flex items-center justify-between gap-2">
-                <span>Select single images, scores, or entire <strong>Setlist folders</strong> from your connected <strong>HayNotes</strong> Drive directory (@erc.nsw.edu.au accounts).</span>
+                <span>Select single images, scores, or entire <strong>Setlist folders</strong> from the shared <strong>HayNotes</strong> Drive directory.</span>
                 <span id="driveAccountBadge" class="text-[11px] font-mono text-cyan-400 shrink-0"></span>
             </div>
             <div id="driveFileList" class="flex-1 overflow-y-auto p-4 space-y-2">
@@ -689,10 +689,9 @@
         // Global Instrument Dropdown state updater
         const instrumentSelect = document.getElementById('instrumentSelect');
         instrumentSelect.addEventListener('change', () => {
-            renderPagesListDrawer(); // Update drawer colors (if conditionally showing, though rule says always lock them)
-            // Re-find the closest visible page to jump to
+            renderPagesListDrawer();
             let newIndex = getNextVisiblePageIndex(currentPageIndex, 0);
-            if (newIndex === -1) newIndex = 0; // fallback
+            if (newIndex === -1) newIndex = 0;
             showPage(newIndex);
             updatePageIndicator();
         });
@@ -703,15 +702,13 @@
         
         function isPageVisibleForPart(pageObj, activePart) {
             if (activePart === 'ALL') return true;
-            if (!pageObj || !pageObj.parts) return true; // Default show all if missing parts
+            if (!pageObj || !pageObj.parts) return true;
             return pageObj.parts.includes(activePart);
         }
 
-        // Helper to find the next/prev page matching the instrument selection
         function getNextVisiblePageIndex(startIndex, direction) {
             const activePart = getActivePart();
             if (direction === 0) {
-                // Just check if current is valid, if not search forwards then backwards
                 if (pagesData[startIndex] && isPageVisibleForPart(pagesData[startIndex], activePart)) return startIndex;
                 direction = 1;
             }
@@ -723,7 +720,7 @@
                 }
                 curr += direction;
             }
-            return -1; // None found in that direction
+            return -1;
         }
 
         function getVisiblePagesCount() {
@@ -736,8 +733,8 @@
             setTimeout(() => {
                 if (!driveAccessToken) {
                     showCustomConfirm(
-                        "Cloud Backup Sync", 
-                        "Would you like to connect an @erc.nsw.edu.au Google Drive account to backup and sync your setlists?", 
+                        "Cloud Library & Backup", 
+                        "Would you like to connect your Google Drive account to access the shared HayNotes sheet music library?", 
                         "Connect to Drive", 
                         "bg-blue-600 hover:bg-blue-500", 
                         (confirmed) => {
@@ -747,7 +744,7 @@
                         }
                     );
                 }
-            }, 2000);
+            }, 1500);
         });
 
         // ---------------------------------------------------------
@@ -825,19 +822,14 @@
         // ---------------------------------------------------------
         function parsePageGroupInfo(filename) {
             let base = filename || "Page";
-            let pNum = 1; // Any song without p2/p.2 is default treated as 1st page
+            let pNum = 1;
             let parts = [];
             
-            // Detect Bb Parts
             if (/\(\s*Bb\s*\)/i.test(base) || /\bBrass\b/i.test(base) || /\bBb\b/i.test(base)) parts.push('Bb');
-            // Detect Eb Parts
             if (/\(\s*Eb\s*\)/i.test(base) || /\bEb\b/i.test(base)) parts.push('Eb');
-            // Detect Bass Parts
             if (/\bBass\b/i.test(base) || /\(\s*Bass\s*\)/i.test(base)) parts.push('Bass');
-            // Tablature
             if (/\(\s*TAB\s*\)/i.test(base)) parts.push('TAB');
 
-            // Strip out indicators to get cleanly matched base title for grouping
             base = base.replace(/\(\s*Eb\s*\)/ig, '').replace(/\bEb\b/ig, '')
                        .replace(/\(\s*Bb\s*\)/ig, '').replace(/\bBrass\b/ig, '').replace(/\bBb\b/ig, '')
                        .replace(/\(\s*Bass\s*\)/ig, '').replace(/\bBass\b/ig, '')
@@ -849,7 +841,7 @@
                 pNum = parseInt(match[2], 10);
             }
 
-            if (parts.length === 0) parts = ['C']; // Main parts for Concert C
+            if (parts.length === 0) parts = ['C'];
             
             return { baseTitle: base || filename, pageNum: pNum, detectedParts: parts };
         }
@@ -859,7 +851,6 @@
             const index = pagesData.findIndex(p => p.id === pageObj.id);
             if (index === -1) return false;
             
-            // It is a child (nested) if there's another page with the same baseTitle that comes BEFORE it.
             return pagesData.slice(0, index).some(p => {
                 const pInfo = parsePageGroupInfo(p.filename);
                 return pInfo.baseTitle.toLowerCase() === groupInfo.baseTitle.toLowerCase();
@@ -985,7 +976,6 @@
                         const canvas = document.createElement('canvas');
                         const ctx = canvas.getContext('2d');
                         
-                        // Crop the top 25% of the page to focus on the title area
                         const cropHeight = Math.floor(img.height * 0.25);
                         canvas.width = img.width;
                         canvas.height = cropHeight;
@@ -1005,18 +995,12 @@
                             for (const line of ret.data.lines) {
                                 const text = line.text.replace(/[^a-zA-Z0-9\s\-_]/g, '').trim();
                                 
-                                // Filter out noise, extremely short text, or common musical header artifacts
                                 if (text.length < 3 || /^(page|sheet|score|\d+|www)/i.test(text)) continue;
 
                                 const { x0, y0, x1, y1 } = line.bbox;
                                 const height = y1 - y0;
                                 const lineCenterX = x0 + ((x1 - x0) / 2);
-                                
-                                // Calculate distance from center (0 = perfectly centered, 1 = at edge)
                                 const centerDist = Math.abs(imgCenterX - lineCenterX) / imgCenterX;
-                                
-                                // Score: Height represents text size (bigger is better).
-                                // Penalty applied based on distance from center (up to 80% reduction if at far edge).
                                 const score = height * (1 - (centerDist * 0.8));
 
                                 if (score > maxScore) {
@@ -1056,13 +1040,12 @@
                 document.getElementById('scrubberContainer').style.display = 'none';
                 btnExitPerformance.classList.remove('hidden');
 
-                // Force Navigate mode to prevent accidental drawing
                 document.querySelector('[data-tool="navigate"]').click();
             } else {
                 leftToolbar.style.display = '';
                 topPageIndicator.style.display = '';
                 btnExitPerformance.classList.add('hidden');
-                updatePageIndicator(); // Restores scrubber based on total page count
+                updatePageIndicator();
             }
         }
 
@@ -1429,22 +1412,19 @@
         });
 
         // ---------------------------------------------------------
-        // GOOGLE DRIVE API INTEGRATION CONFIG (@erc.nsw.edu.au ACCOUNTS)
+        // GOOGLE DRIVE API INTEGRATION CONFIG (OPEN TO ANY ACCOUNT)
         // ---------------------------------------------------------
         const DRIVE_CLIENT_ID = '1086834950344-qce6cl6d57ufu1hpkq1pq9th5quo19kg.apps.googleusercontent.com';
-        const DRIVE_SCOPES = 'https://www.googleapis.com/auth/drive.file openid https://www.googleapis.com/auth/userinfo.email';
+        const DRIVE_SCOPES = 'https://www.googleapis.com/auth/drive openid https://www.googleapis.com/auth/userinfo.email';
         const ROOT_HAYNOTES_FOLDER_ID = '1oI8WlCZVE4rAui3Anw9YPzc4sPD6pA8W';
 
         let tokenClient = null;
         let driveAccessToken = localStorage.getItem('haynotes_drive_token') || null;
         let driveUserEmail = localStorage.getItem('haynotes_drive_email') || '';
 
-        // Allows @erc.nsw.edu.au accounts (and subdomains under erc.nsw.edu.au)
-        function isAllowedErcEmail(email) {
-            if (!email || typeof email !== 'string') return false;
-            const normalized = email.trim().toLowerCase();
-            const domain = normalized.split('@')[1] || '';
-            return domain === 'erc.nsw.edu.au' || domain.endsWith('.erc.nsw.edu.au');
+        // Allows any valid signed-in Google account
+        function isAllowedGoogleAccount(email) {
+            return Boolean(email && typeof email === 'string' && email.includes('@'));
         }
 
         function updateDriveAccountBadge() {
@@ -1471,14 +1451,6 @@
             return info.email || '';
         }
 
-        function setDriveConnectedUI() {
-            updateDriveAccountBadge();
-        }
-
-        function setDriveDisconnectedUI() {
-            updateDriveAccountBadge();
-        }
-
         function verifyToken(token) {
             if (!token) return false;
             return fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${token}`)
@@ -1497,10 +1469,10 @@
                     if (tokenResponse && tokenResponse.access_token) {
                         try {
                             const email = await getGoogleUserEmail(tokenResponse.access_token);
-                            if (!isAllowedErcEmail(email)) {
+                            if (!isAllowedGoogleAccount(email)) {
                                 clearDriveSession();
                                 document.getElementById('driveLibraryModal').classList.remove('pending-open');
-                                alert(`Access restricted to @erc.nsw.edu.au accounts. "${email || 'This account'}" is not allowed.`);
+                                alert('Please sign in with a valid Google account.');
                                 return;
                             }
 
@@ -1510,7 +1482,6 @@
                             localStorage.setItem('haynotes_drive_email', driveUserEmail);
                             updateDriveAccountBadge();
 
-                            // If they clicked the Open Drive button to log in, fetch their files now
                             if (document.getElementById('driveLibraryModal').classList.contains('pending-open')) {
                                 document.getElementById('driveLibraryModal').classList.remove('pending-open');
                                 document.getElementById('driveLibraryModal').classList.remove('hidden');
@@ -1531,7 +1502,7 @@
 
             if (driveAccessToken) {
                 const isValid = await verifyToken(driveAccessToken);
-                if (!isValid || !isAllowedErcEmail(driveUserEmail)) {
+                if (!isValid || !isAllowedGoogleAccount(driveUserEmail)) {
                     clearDriveSession();
                 }
             }
@@ -1696,7 +1667,7 @@
             await saveToIDB(localKey, setlistPayload);
             await saveToIDB('haynotes_last_setlist', setlistPayload);
 
-            if (driveAccessToken && await verifyToken(driveAccessToken) && isAllowedErcEmail(driveUserEmail)) {
+            if (driveAccessToken && await verifyToken(driveAccessToken) && isAllowedGoogleAccount(driveUserEmail)) {
                 try {
                     showProgress('Saving to Google Drive...');
                     updateProgress(5, 'Creating folder...');
@@ -1727,7 +1698,7 @@
                     alert(`Saved locally! (Drive sync error: ${err.message})`);
                 }
             } else {
-                alert(`Setlist "${setlistName}" saved locally! Prompting @erc.nsw.edu.au Google Drive connection for cloud sync...`);
+                alert(`Setlist "${setlistName}" saved locally! Prompting Google Drive sign-in for cloud sync...`);
                 if (!tokenClient) await initGoogleDrive();
                 if (tokenClient) tokenClient.requestAccessToken({ prompt: 'select_account' });
             }
@@ -1735,9 +1706,8 @@
 
         const driveLibraryModal = document.getElementById('driveLibraryModal');
         
-        // Single point of entry for Google Drive to eliminate the red button completely
         document.getElementById('btnOpenDriveLibrary').addEventListener('click', async () => {
-            if (driveAccessToken && await verifyToken(driveAccessToken) && isAllowedErcEmail(driveUserEmail)) {
+            if (driveAccessToken && await verifyToken(driveAccessToken) && isAllowedGoogleAccount(driveUserEmail)) {
                 updateDriveAccountBadge();
                 driveLibraryModal.classList.remove('hidden');
                 fetchDriveLibraryFiles();
@@ -1761,10 +1731,10 @@
         });
 
         async function fetchDriveLibraryFiles() {
-            if (!driveAccessToken || !isAllowedErcEmail(driveUserEmail)) {
+            if (!driveAccessToken || !isAllowedGoogleAccount(driveUserEmail)) {
                 clearDriveSession();
                 driveLibraryModal.classList.add('hidden');
-                alert('Please sign in with a valid @erc.nsw.edu.au Google account.');
+                alert('Please sign in with a Google account.');
                 return;
             }
 
@@ -1781,7 +1751,7 @@
                 const data = await res.json();
                 
                 if (!data.files || data.files.length === 0) {
-                    fileListEl.innerHTML = `<div class="text-center text-slate-500 py-8 text-xs">No files found in your HayNotes Drive folder.</div>`;
+                    fileListEl.innerHTML = `<div class="text-center text-slate-500 py-8 text-xs">No files found in the HayNotes Drive folder.</div>`;
                     return;
                 }
 
@@ -2248,17 +2218,17 @@
             let jumpTarget = null;
             if (activeStampIsLink) {
                 let promptMsg = `Enter page number to jump to when clicking this "${activeStampSymbol}":`;
-                if (activeStampSymbol === '') {
-                    promptMsg = `Enter target page to jump back to when clicking this Left Arrow ():`;
+                if (activeStampSymbol === '←') {
+                    promptMsg = `Enter target page to jump back to when clicking this Left Arrow (←):`;
                 }
-                const defaultTarget = activeStampSymbol === '' ? Math.max(1, currentPageIndex) : Math.min(pagesData.length, currentPageIndex + 2);
+                const defaultTarget = activeStampSymbol === '←' ? Math.max(1, currentPageIndex) : Math.min(pagesData.length, currentPageIndex + 2);
                 const entered = prompt(promptMsg, defaultTarget);
                 if (entered && !isNaN(parseInt(entered))) {
                     jumpTarget = parseInt(entered);
                 }
             }
 
-            const isArrow = (activeStampSymbol === '' || activeStampSymbol === '');
+            const isArrow = (activeStampSymbol === '←' || activeStampSymbol === '→');
             
             if (isArrow && jumpTarget !== null) {
                 const targetPageObj = pagesData[jumpTarget - 1];
@@ -2342,7 +2312,6 @@
             const visiblePages = pagesData.filter(p => isPageVisibleForPart(p, activePart));
             const total = visiblePages.length;
             
-            // Current display index based on visible pages, not absolute index
             let displayIndex = 0;
             if (pagesData[currentPageIndex] && isPageVisibleForPart(pagesData[currentPageIndex], activePart)) {
                 displayIndex = visiblePages.findIndex(p => p.id === pagesData[currentPageIndex].id);
@@ -2378,22 +2347,18 @@
         function showPage(index, broadcast = true) {
             if (pagesData.length === 0) { updatePageIndicator(); return; }
             
-            // Reset Pinch Zoom globally on page change
             document.querySelectorAll('.doc-wrapper').forEach(w => {
                 w.style.transform = 'none';
             });
             currentZoomLevel = 1;
             
-            // Validate bounds for requested absolute index
             index = Math.max(0, Math.min(index, pagesData.length - 1));
             
-            // Set current
             currentPageIndex = index;
             const activePart = getActivePart();
             
             pagesData.forEach((p, i) => {
                 const el = document.getElementById(p.id);
-                // ONLY show if it's the exact index AND fits the part constraints. (It's possible index was forced)
                 if (el) el.classList.toggle('active', i === index && isPageVisibleForPart(p, activePart));
                 
                 const li = document.querySelector(`li[data-id="${p.id}"]`);
@@ -2419,7 +2384,6 @@
             const activePageEl = document.getElementById(pagesData[currentPageIndex].id);
             
             if (isLaptopMode && activePageEl) {
-                // If there is room to scroll down (using 10px threshold)
                 if (activePageEl.scrollTop + activePageEl.clientHeight < activePageEl.scrollHeight - 10) {
                     activePageEl.scrollBy({ top: activePageEl.clientHeight * 0.75, behavior: 'smooth' });
                     return;
@@ -2440,7 +2404,6 @@
             const activePageEl = document.getElementById(pagesData[currentPageIndex].id);
             
             if (isLaptopMode && activePageEl) {
-                // If there is room to scroll up
                 if (activePageEl.scrollTop > 10) {
                     activePageEl.scrollBy({ top: -activePageEl.clientHeight * 0.75, behavior: 'smooth' });
                     return;
@@ -2453,7 +2416,6 @@
                 flashPedal('left'); 
                 const prevEl = document.getElementById(pagesData[prevIdx].id);
                 if (prevEl && isLaptopMode) {
-                    // Small timeout ensures the element renders its height before jumping to the bottom
                     setTimeout(() => { prevEl.scrollTop = prevEl.scrollHeight; }, 10);
                 } else if (prevEl) {
                     prevEl.scrollTop = 0;
@@ -2610,7 +2572,7 @@
             if (activeTool !== 'navigate' || isScrubbing) return;
             
             if (e.touches.length === 2) {
-                e.preventDefault(); // Stop native browser zoom
+                e.preventDefault();
                 const currDist = Math.hypot(
                     e.touches[0].clientX - e.touches[1].clientX,
                     e.touches[0].clientY - e.touches[1].clientY
@@ -2630,7 +2592,7 @@
         touchWrapper.addEventListener('touchend', (e) => {
             if (activeTool !== 'navigate' || pagesData.length === 0 || isScrubbing) return;
             
-            if (currentZoomLevel > 1.05) return; // Disable swipe page-turns if zoomed in
+            if (currentZoomLevel > 1.05) return;
 
             if (e.changedTouches.length === 1) {
                 const touchEndX = e.changedTouches[0].screenX;
@@ -2694,7 +2656,6 @@
         document.getElementById('btnSortAlpha').addEventListener('click', () => {
             if (pagesData.length === 0) return;
             
-            // Sort logic: Group by baseTitle, then sort by pageNum
             pagesData.sort((a, b) => {
                 const infoA = parsePageGroupInfo(a.filename);
                 const infoB = parsePageGroupInfo(b.filename);
@@ -2702,13 +2663,11 @@
                 const titleCmp = infoA.baseTitle.toLowerCase().localeCompare(infoB.baseTitle.toLowerCase());
                 if (titleCmp !== 0) return titleCmp;
                 
-                // If same base title, sort by part type to keep them together if possible, then page num
                 return (infoA.pageNum || 1) - (infoB.pageNum || 1);
             });
             
             renderPagesListDrawer();
             
-            // Jump to the first logical visible page after a sort to avoid getting stuck
             const firstVisible = getNextVisiblePageIndex(0, 1);
             showPage(firstVisible === -1 ? 0 : firstVisible);
         });
@@ -2726,7 +2685,6 @@
                 const isLinked = isPageLinkedToParent(pageObj);
                 const isCurrent = pageId === pagesData[currentPageIndex]?.id;
 
-                // Set drawer item color depending on the designated part(s)
                 let bgColorStr = 'bg-slate-800';
                 let borderColorStr = 'border-slate-700';
                 let textColorStr = 'text-slate-200';
@@ -2754,7 +2712,7 @@
                 const li = document.createElement('li');
                 let liClasses = `page-thumb-container ${bgColorStr} p-2 rounded-xl border-2 flex items-center gap-2 hover:bg-slate-750 transition-all ${borderColorStr}`;
                 if (isLinked) {
-                    liClasses += ' ml-8 opacity-95'; // indent children for clear nesting
+                    liClasses += ' ml-8 opacity-95';
                 }
                 if (isCurrent) {
                     liClasses += ' rearrange-active';
@@ -2764,7 +2722,6 @@
 
                 let iconStr = type==='image'?'image':type==='pdf'?'file-text':type==='abc'?'music':'music-4';
 
-                // Construct tag list for UI
                 let partsTags = '';
                 if (pageObj.parts) {
                     pageObj.parts.forEach(pt => {
@@ -2802,7 +2759,6 @@
             
             if (filename) lastUsedPageTitle = filename;
             
-            // Use provided parts, or automatically detect from the filename, or default to ['C']
             let finalParts = parts;
             if (!finalParts) {
                 const groupInfo = parsePageGroupInfo(filename);
@@ -2889,7 +2845,6 @@
                 pageObj.filename = newTitle.trim();
                 lastUsedPageTitle = pageObj.filename;
                 
-                // Also update the tags on rename if user adds tags
                 const groupInfo = parsePageGroupInfo(pageObj.filename);
                 if(groupInfo.detectedParts.length > 0) {
                     pageObj.parts = groupInfo.detectedParts;
@@ -2945,7 +2900,7 @@
                 
                 const drawerRect = document.getElementById('pagesList').getBoundingClientRect();
                 const relativeX = dropX - drawerRect.left;
-                const isIndentedDrop = relativeX > 50; // Threshold for intentional linking
+                const isIndentedDrop = relativeX > 50;
 
                 const groupMemberIds = getGroupMemberIds(draggedId);
                 const memberObjects = groupMemberIds.map(id => pagesData.find(p => p.id === id)).filter(Boolean);
@@ -2958,7 +2913,6 @@
 
                 pagesData.splice(targetIdx, 0, ...memberObjects);
 
-                // Auto-Link Logic when dropping indented
                 if (isIndentedDrop && targetIdx > 0 && memberObjects.length === 1) {
                     const prevPage = pagesData[targetIdx - 1];
                     const prevInfo = parsePageGroupInfo(prevPage.filename);
@@ -2985,7 +2939,7 @@
                 }
 
                 renderPagesListDrawer();
-                showPage(currentPageIndex, false); // Maintain visual active state
+                showPage(currentPageIndex, false);
             }
         });
 
@@ -3036,13 +2990,11 @@
                 const chkPartEb = document.getElementById('chkPartEb');
                 const chkPartBass = document.getElementById('chkPartBass');
                 
-                // Default resets
                 chkPartC.checked = true;
                 chkPartBb.checked = false;
                 chkPartEb.checked = false;
                 chkPartBass.checked = false;
 
-                // Infer checkmarks if title already contains Bb, Eb, or Bass
                 if (/\(Eb\)/i.test(defaultFallbackTitle)) { chkPartEb.checked = true; chkPartC.checked = false; }
                 if (/\(Bb\)/i.test(defaultFallbackTitle) || /\bBrass\b/i.test(defaultFallbackTitle)) { chkPartBb.checked = true; chkPartC.checked = false; }
                 if (/\bBass\b/i.test(defaultFallbackTitle) || /\(\s*Bass\s*\)/i.test(defaultFallbackTitle)) { chkPartBass.checked = true; chkPartC.checked = false; }
@@ -3079,7 +3031,7 @@
                     if (chkPartBb.checked) parts.push('Bb');
                     if (chkPartEb.checked) parts.push('Eb');
                     if (chkPartBass.checked) parts.push('Bass');
-                    if (parts.length === 0) parts.push('C'); // fallback
+                    if (parts.length === 0) parts.push('C');
                     return parts;
                 };
 
@@ -3167,7 +3119,7 @@
                         await addPage('pdf', pageDataUrl, `${originalName}${pageSuffix}`);
                     } else {
                         if (i === 1) {
-                            hideProgress(); // Pause progress bar to wait for user's input modal
+                            hideProgress();
                             const detected = await detectTitleFromImage(pageDataUrl);
                             pdfBaseTitle = detected || suggestedDefaultTitle;
                             
@@ -3221,7 +3173,6 @@
         const pagesDrawerEl = document.getElementById('pagesDrawer');
         document.getElementById('btnTogglePages').addEventListener('click', () => { 
             const isHidden = pagesDrawerEl.classList.toggle('hidden'); 
-            // Avoid toggling scrubber if performance mode is active
             if (!isPerformanceMode) {
                 scrubberContainerEl.style.display = isHidden ? '' : 'none';
             }
