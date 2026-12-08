@@ -45,7 +45,7 @@
         .sheet-page { display: none; width: 100%; height: 100%; position: absolute; inset: 0; align-items: flex-start; justify-content: center; overflow: auto; padding: 16px; padding-bottom: 90px; }
         .sheet-page.active { display: flex; }
 
-        .doc-wrapper { position: relative; display: inline-block; margin: auto; background: #ffffff; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); max-width: 100%; transform-origin: top center; transition: transform 0.1s ease-out; }
+        .doc-wrapper { position: relative; display: inline-block; margin: auto; background: #ffffff; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); max-width: 100%; transform-origin: top center; transition: transform 0.12s ease-out; }
         .doc-wrapper img, .doc-wrapper > div.abc-osmd-container { display: block; max-width: 100%; height: auto; background-color: #ffffff; }
         
         .canvas-container { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; z-index: 20 !important; touch-action: none !important; pointer-events: auto !important; }
@@ -264,16 +264,17 @@
     <!-- Main Workspace Area -->
     <div class="flex-1 w-full relative flex flex-col overflow-hidden bg-slate-200">
         
-        <!-- Floating Page Indicator Header Overlay with Quick Jump Dropdown Menu -->
+        <!-- Floating Page Indicator Header Overlay with Zoom & Quick Jump Dropdown Menu -->
         <div id="topPageIndicator" class="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
-            <div class="flex items-center gap-3 bg-slate-900/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-slate-800 text-white shadow-lg">
+            <div class="flex items-center gap-2 sm:gap-3 bg-slate-900/90 backdrop-blur-md px-3 sm:px-4 py-1.5 rounded-full border border-slate-800 text-white shadow-lg">
                 <div class="flex items-center gap-2 font-bold text-white text-sm mr-1 cursor-pointer" onclick="showPage(0)" title="Go to First Page">
                     <i data-lucide="music-4" class="w-4 h-4 text-blue-400 shrink-0"></i>
-                    <span class="font-bold text-white text-sm">HayNotes</span>
+                    <span class="font-bold text-white text-sm hidden sm:inline">HayNotes</span>
                 </div>
 
                 <div class="h-3.5 w-px bg-slate-700"></div>
 
+                <!-- Page Navigation -->
                 <div class="flex items-center gap-1">
                     <button id="btnPrev" class="p-1 text-slate-400 hover:text-white rounded-full transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
                     <button id="btnPageDropdownToggle" class="text-xs font-mono min-w-[3.5rem] px-2 py-0.5 rounded-md hover:bg-slate-800 text-slate-200 flex items-center justify-center gap-1 transition-colors" title="Click to Jump to Song">
@@ -281,6 +282,23 @@
                         <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
                     </button>
                     <button id="btnNext" class="p-1 text-slate-400 hover:text-white rounded-full transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+
+                <div class="h-3.5 w-px bg-slate-700"></div>
+
+                <!-- Zoom Out / Zoom Level / Zoom In / Fit-Lock Controls -->
+                <div class="flex items-center gap-1">
+                    <button id="btnZoomOut" class="p-1 text-slate-400 hover:text-white rounded-full transition-colors" title="Zoom Out (-)">
+                        <i data-lucide="zoom-out" class="w-4 h-4"></i>
+                    </button>
+                    <span id="zoomLevelDisplay" class="text-[11px] font-mono text-slate-300 min-w-[2.75rem] text-center select-none cursor-pointer hover:text-white" title="Click to Reset Zoom (100%)">100%</span>
+                    <button id="btnZoomIn" class="p-1 text-slate-400 hover:text-white rounded-full transition-colors" title="Zoom In (+)">
+                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btnZoomFitLock" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold flex items-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors" title="Toggle Auto Zoom-to-Fit Lock for Every Page">
+                        <i id="zoomFitLockIcon" data-lucide="maximize-2" class="w-3 h-3"></i>
+                        <span class="hidden md:inline">Fit/Lock</span>
+                    </button>
                 </div>
             </div>
 
@@ -727,6 +745,124 @@
             const activePart = getActivePart();
             return pagesData.filter(p => isPageVisibleForPart(p, activePart)).length;
         }
+
+        // ---------------------------------------------------------
+        // ZOOM IN / OUT & FIT / LOCK ENGINE
+        // ---------------------------------------------------------
+        let currentZoomLevel = 1;
+        let isFitLocked = false;
+
+        const btnZoomOut = document.getElementById('btnZoomOut');
+        const btnZoomIn = document.getElementById('btnZoomIn');
+        const zoomLevelDisplay = document.getElementById('zoomLevelDisplay');
+        const btnZoomFitLock = document.getElementById('btnZoomFitLock');
+        const zoomFitLockIcon = document.getElementById('zoomFitLockIcon');
+
+        function updateZoomUI() {
+            zoomLevelDisplay.textContent = `${Math.round(currentZoomLevel * 100)}%`;
+            if (isFitLocked) {
+                btnZoomFitLock.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
+                btnZoomFitLock.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400', 'shadow-sm');
+                zoomFitLockIcon.setAttribute('data-lucide', 'lock');
+            } else {
+                btnZoomFitLock.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400', 'shadow-sm');
+                btnZoomFitLock.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
+                zoomFitLockIcon.setAttribute('data-lucide', 'maximize-2');
+            }
+            lucide.createIcons();
+        }
+
+        function calculateFitScale(pageObj) {
+            if (!pageObj) return 1;
+            const pageEl = document.getElementById(pageObj.id);
+            const wrapper = document.getElementById(`wrap-${pageObj.id}`);
+            if (!pageEl || !wrapper) return 1;
+
+            // Available viewport minus sheet-page padding (16px left/right, 16px top + 90px bottom)
+            const availW = Math.max(100, pageEl.clientWidth - 32);
+            const availH = Math.max(100, pageEl.clientHeight - 106);
+
+            let contentW = wrapper.offsetWidth;
+            let contentH = wrapper.offsetHeight;
+
+            const imgEl = wrapper.querySelector('img');
+            if (imgEl && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+                // img has max-width: 100%, so its base rendered size is capped by availW
+                const baseW = Math.min(imgEl.naturalWidth, availW);
+                const baseH = baseW * (imgEl.naturalHeight / imgEl.naturalWidth);
+                contentW = baseW;
+                contentH = baseH;
+            }
+
+            if (contentW <= 0 || contentH <= 0) return 1;
+
+            const scaleX = availW / contentW;
+            const scaleY = availH / contentH;
+            const fitScale = Math.min(scaleX, scaleY);
+
+            return Math.max(0.25, Math.min(fitScale, 4));
+        }
+
+        function applyZoom(scale, disableLock = false) {
+            if (disableLock && isFitLocked) {
+                isFitLocked = false;
+            }
+            currentZoomLevel = Math.max(0.25, Math.min(scale, 4));
+
+            const activePageObj = pagesData[currentPageIndex];
+            if (activePageObj) {
+                const wrapper = document.getElementById(`wrap-${activePageObj.id}`);
+                const pageEl = document.getElementById(activePageObj.id);
+                if (wrapper) {
+                    if (Math.abs(currentZoomLevel - 1) < 0.01) {
+                        wrapper.style.transform = 'none';
+                        currentZoomLevel = 1;
+                    } else {
+                        wrapper.style.transform = `scale(${currentZoomLevel})`;
+                    }
+                }
+                if (pageEl && isFitLocked) {
+                    pageEl.scrollTop = 0;
+                    pageEl.scrollLeft = 0;
+                }
+                if (fabricCanvases[activePageObj.id]) {
+                    setTimeout(() => fabricCanvases[activePageObj.id]?.calcOffset(), 130);
+                }
+            }
+            updateZoomUI();
+        }
+
+        function fitActivePageToScreen() {
+            const activePageObj = pagesData[currentPageIndex];
+            if (!activePageObj) {
+                currentZoomLevel = 1;
+                updateZoomUI();
+                return;
+            }
+            const fitScale = calculateFitScale(activePageObj);
+            applyZoom(fitScale, false);
+        }
+
+        btnZoomIn.addEventListener('click', () => {
+            applyZoom(currentZoomLevel + 0.15, true);
+        });
+
+        btnZoomOut.addEventListener('click', () => {
+            applyZoom(currentZoomLevel - 0.15, true);
+        });
+
+        zoomLevelDisplay.addEventListener('click', () => {
+            applyZoom(1, true);
+        });
+
+        btnZoomFitLock.addEventListener('click', () => {
+            isFitLocked = !isFitLocked;
+            if (isFitLocked) {
+                fitActivePageToScreen();
+            } else {
+                applyZoom(1, false);
+            }
+        });
 
         // ---------------------------------------------------------
         // HEADER SONG JUMP DROPDOWN ENGINE
@@ -1450,7 +1586,6 @@
             return true;
         }
 
-        // Builds URL and headers using OAuth token if signed in, otherwise falls back to public API key
         async function buildDriveRequest(baseUrl, extraParams = {}) {
             const useOAuth = await hasValidOAuthSession();
             const url = new URL(baseUrl);
@@ -1699,7 +1834,6 @@
 
         const driveLibraryModal = document.getElementById('driveLibraryModal');
         
-        // Opens immediately using public API key (no sign-in required to browse or download)
         document.getElementById('btnOpenDriveLibrary').addEventListener('click', () => {
             updateDriveAccountBadge();
             driveLibraryModal.classList.remove('hidden');
@@ -2340,12 +2474,12 @@
         }
 
         function showPage(index, broadcast = true) {
-            if (pagesData.length === 0) { updatePageIndicator(); return; }
-            
-            document.querySelectorAll('.doc-wrapper').forEach(w => {
-                w.style.transform = 'none';
-            });
-            currentZoomLevel = 1;
+            if (pagesData.length === 0) {
+                currentZoomLevel = 1;
+                updateZoomUI();
+                updatePageIndicator();
+                return;
+            }
             
             index = Math.max(0, Math.min(index, pagesData.length - 1));
             
@@ -2354,13 +2488,22 @@
             
             pagesData.forEach((p, i) => {
                 const el = document.getElementById(p.id);
+                const wrapper = document.getElementById(`wrap-${p.id}`);
                 if (el) el.classList.toggle('active', i === index && isPageVisibleForPart(p, activePart));
+                if (wrapper && i !== index) wrapper.style.transform = 'none';
                 
                 const li = document.querySelector(`li[data-id="${p.id}"]`);
                 if(li) {
                     li.classList.toggle('rearrange-active', i === index);
                 }
             });
+
+            if (isFitLocked) {
+                requestAnimationFrame(() => fitActivePageToScreen());
+            } else {
+                applyZoom(1, false);
+            }
+
             updatePageIndicator();
             scrollToActivePageInDrawer();
 
@@ -2535,7 +2678,9 @@
 
         window.addEventListener('resize', () => {
             updateScrubberUI();
-            if (pagesData.length > 0 && fabricCanvases[pagesData[currentPageIndex]?.id]) {
+            if (isFitLocked) {
+                fitActivePageToScreen();
+            } else if (pagesData.length > 0 && fabricCanvases[pagesData[currentPageIndex]?.id]) {
                 fabricCanvases[pagesData[currentPageIndex].id].calcOffset();
             }
         });
@@ -2545,7 +2690,6 @@
         let touchStartY = 0;
         let pinchStartDist = 0;
         let baseZoom = 1;
-        let currentZoomLevel = 1;
         const touchWrapper = document.getElementById('touchCanvasWrapper');
 
         touchWrapper.addEventListener('touchstart', (e) => {
@@ -2557,7 +2701,7 @@
                     e.touches[0].clientY - e.touches[1].clientY
                 );
                 baseZoom = currentZoomLevel;
-            } else if (e.touches.length === 1 && currentZoomLevel <= 1.05) {
+            } else if (e.touches.length === 1 && (isFitLocked || currentZoomLevel <= 1.05)) {
                 touchStartX = e.touches[0].screenX;
                 touchStartY = e.touches[0].screenY;
             }
@@ -2572,22 +2716,15 @@
                     e.touches[0].clientX - e.touches[1].clientX,
                     e.touches[0].clientY - e.touches[1].clientY
                 );
-                currentZoomLevel = Math.max(1, Math.min(baseZoom * (currDist / pinchStartDist), 4));
-                
-                const activePageObj = pagesData[currentPageIndex];
-                if (activePageObj) {
-                    const wrapper = document.getElementById(`wrap-${activePageObj.id}`);
-                    if (wrapper) {
-                        wrapper.style.transform = `scale(${currentZoomLevel})`;
-                    }
-                }
+                const pinchedScale = Math.max(0.25, Math.min(baseZoom * (currDist / pinchStartDist), 4));
+                applyZoom(pinchedScale, true);
             }
         }, { passive: false });
 
         touchWrapper.addEventListener('touchend', (e) => {
             if (activeTool !== 'navigate' || pagesData.length === 0 || isScrubbing) return;
             
-            if (currentZoomLevel > 1.05) return;
+            if (!isFitLocked && currentZoomLevel > 1.05) return;
 
             if (e.changedTouches.length === 1) {
                 const touchEndX = e.changedTouches[0].screenX;
@@ -2616,11 +2753,27 @@
             }
         }
 
-        // Keyboard Shortcut Navigation
+        // Keyboard Shortcut Navigation & Zoom Shortcuts
         window.addEventListener('keydown', (e) => {
             const activeCanvas = fabricCanvases[pagesData[currentPageIndex]?.id];
             const isEditingCanvasText = activeCanvas && activeCanvas.getActiveObject()?.isEditing;
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || isEditingCanvasText) return;
+
+            if (e.key === '=' || e.key === '+') {
+                e.preventDefault();
+                applyZoom(currentZoomLevel + 0.15, true);
+                return;
+            }
+            if (e.key === '-' || e.key === '_') {
+                e.preventDefault();
+                applyZoom(currentZoomLevel - 0.15, true);
+                return;
+            }
+            if (e.key === '0') {
+                e.preventDefault();
+                applyZoom(1, true);
+                return;
+            }
 
             if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'ArrowDown') { 
                 e.preventDefault(); 
@@ -2793,6 +2946,9 @@
                 const fCanvas = new fabric.Canvas(canvasEl.id, { width: width, height: height, isDrawingMode: false });
                 fabricCanvases[pageId] = fCanvas;
                 updateAllCanvasesMode();
+                if (isFitLocked && pagesData[currentPageIndex]?.id === pageId) {
+                    fitActivePageToScreen();
+                }
             };
 
             if (type === 'image' || type === 'pdf') {
